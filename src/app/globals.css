@@ -1,40 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --nav-height: 52px;
+  --bg-color: #000000;
+  --text-primary: #f5f5f7;
+  --text-secondary: #86868b;
+  --font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --system-red: #ff3b30;
+  --system-blue: #0071e3;
 }
 
 * {
   box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
 a {
@@ -42,8 +30,184 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+ul {
+  list-style: none;
+}
+
+.nav-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-height);
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-content {
+  width: 100%;
+  max-width: 980px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 22px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.nav-brand {
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.021em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+}
+
+.nav-link {
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+  cursor: pointer;
+}
+
+.nav-link:hover {
+  opacity: 1;
+}
+
+.nav-cta {
+  background: #ffffff;
+  color: #000000;
+  padding: 4px 12px;
+  border-radius: 980px;
+  font-weight: 500;
+  font-size: 12px;
+  transition: background 0.3s ease;
+}
+
+.nav-cta:hover {
+  background: #e5e5e5;
+}
+
+/* Sections */
+.main-container {
+  position: relative;
+  width: 100%;
+}
+
+.canvas-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.canvas-container canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Add subtle scale/blur effect for cinema */
+  transform-origin: center;
+}
+
+.content-overlay {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  pointer-events: none; /* Let scroll events pass to background if needed */
+}
+
+.story-section {
+  height: 150vh; /* Determines exactly how long each section scrolls */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 5%;
+}
+
+.text-wrapper {
+  max-width: 800px;
+}
+
+/* Typography elements */
+.headline {
+  font-size: 80px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+  margin-bottom: 24px;
+}
+
+.subcopy {
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.2;
+  margin-bottom: 32px;
+}
+
+.supporting-point {
+  font-size: 21px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.381;
+  margin-bottom: 16px;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #ffffff 0%, #86868b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cta-button {
+  display: inline-block;
+  background-color: var(--text-primary);
+  color: var(--bg-color);
+  font-size: 17px;
+  font-weight: 500;
+  padding: 12px 24px;
+  border-radius: 980px;
+  pointer-events: auto;
+  cursor: pointer;
+  margin: 10px;
+  transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+  transform: scale(1.02);
+  background-color: #ffffff;
+}
+
+.cta-secondary {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+.cta-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: scale(1.02);
+}
+
+@media (max-width: 768px) {
+  .headline { font-size: 48px; }
+  .nav-links { display: none; }
+  .subcopy { font-size: 21px; }
 }
